@@ -1,7 +1,7 @@
 {
   "title": "Skill Relationship Map",
   "version": 2,
-  "updated": "2026-05-27T10:58:06.268208Z",
+  "updated": "2026-09-15T12:21:22.502331Z",
   "description": "Machine-readable map of relationships and dependencies between user-level and Ai-Vault project-level skills. Includes relationship types required by Story-01-05 and maps each to candidate Agent Graph edge types, with notes when the mapping is approximate (because the Agent Graph spec does not yet define skill→skill edge types beyond tool/workflow/agent usage). Curators should treat each skill's references/skill-escalation.md as primary boundary evidence when present.",
   "sources": {
     "user_level_skill_index": "C:\\Users\\vandenbb\\.claude\\skills\\skill-index.json",
@@ -84,6 +84,7 @@
       "docx-documentation",
       "enterprise-architecture",
       "fork-management",
+      "legal-foundations",
       "low-poly-gen-mcp",
       "minimalist-coding",
       "office-docx",
@@ -93,6 +94,7 @@
       "open-source-community",
       "pdf-to-markdown",
       "physio-fitness-coach",
+      "pi-objectives",
       "product-knowledge-catalog",
       "product-roadmap",
       "project-planning",
@@ -116,14 +118,18 @@
       "workflow-engine-mcp-design"
     ],
     "project_level_ai_vault": [
+      "cai",
       "documentation",
-      "enterprise-model-store",
       "feature-model-navigation",
+      "integrated-systems-legal",
       "kion-design",
       "kion-pptx",
+      "machinery-product-legal",
       "market-segmentation-research",
       "obsidian-confluence-sync",
+      "product-feature",
       "search-company-knowledge",
+      "software-product-legal",
       "vault-research-integration"
     ]
   },
@@ -953,6 +959,62 @@
       },
       "confidence_score": 0.75,
       "notes": "office-pdf overlaps with pdf-to-markdown for PDF→Markdown ingestion; pdf-to-markdown is a candidate deprecation once office-pdf is fully adopted."
+    },
+    {
+      "id": "rel-0059",
+      "from_skill": "office-xlsx",
+      "to_skill": "user-excel",
+      "relationship_type": "shares_mcp_tool_script",
+      "candidate_agent_graph_edge_type": "SKILL_MAY_USE_TOOL",
+      "mapping_is_approximate": false,
+      "evidence": {
+        "source_file": "c:\\Users\\vandenbb\\.claude\\skills\\office-xlsx\\SKILL.md",
+        "quote": "Spreadsheet automation with **Excel MCP first** (when the host exposes it)... Server ids (SSOT): **`user-excel`** (PyPI) or **`user-excel-local`** (fork/COM); confirm in MCP settings if tools are missing."
+      },
+      "confidence_score": 0.95,
+      "notes": "Direct MCP dependency for Excel workbook reads/writes/discovery. COM-first golden path (references/excel-mcp-server.md): excel_list_open_workbooks → copy full_name as filepath → get_workbook_metadata(workbook_transport=com) → read_data_from_excel(..., workbook_transport=com, include_routing_metadata=true) → verify _meta.workbook_backend is com. SharePoint/M365: use https full_name from discovery, not synced disk path. workbook_transport (auto|file|com) selects workbook backend, not MCP wire transport; lifecycle tools are COM-only. Fallback to openpyxl/pandas/scripts/recalc.py when MCP absent or routing fails. Host may expose user-excel (PyPI) or user-excel-local (fork/COM)."
+    },
+    {
+      "id": "rel-0060",
+      "from_skill": "pi-objectives",
+      "to_skill": "cai",
+      "relationship_type": "may_call_or_wrap",
+      "candidate_agent_graph_edge_type": "depends_on",
+      "mapping_is_approximate": true,
+      "evidence": {
+        "source_file": "C:\\Users\\vandenbb\\.claude\\skills\\pi-objectives\\references\\skill-escalation.md",
+        "quote": "Persist a finalized set as a vault note | cai (create-entity-note; this skill does not name the folder)"
+      },
+      "confidence_score": 0.9,
+      "notes": "Generic PI-objective drafting persists via cai templates and placement; pi-objectives does not encode vault paths."
+    },
+    {
+      "id": "rel-0061",
+      "from_skill": "cai",
+      "to_skill": "pi-objectives",
+      "relationship_type": "may_call_or_wrap",
+      "candidate_agent_graph_edge_type": "depends_on",
+      "mapping_is_approximate": true,
+      "evidence": {
+        "source_file": "c:\\Users\\vandenbb\\repos\\Ai-Agents\\obsidian\\Ai-Vault\\.claude\\skills\\cai\\references\\skill-escalation.md",
+        "quote": "Draft or review PI Objective sentences | pi-objectives (then persist here with _pi-objectives.md)"
+      },
+      "confidence_score": 0.9,
+      "notes": "cai routes wording quality to pi-objectives and owns vault spawn/placement."
+    },
+    {
+      "id": "rel-0062",
+      "from_skill": "product-feature",
+      "to_skill": "pi-objectives",
+      "relationship_type": "may_call_or_wrap",
+      "candidate_agent_graph_edge_type": "depends_on",
+      "mapping_is_approximate": true,
+      "evidence": {
+        "source_file": "c:\\Users\\vandenbb\\repos\\Ai-Agents\\obsidian\\Ai-Vault\\.claude\\skills\\product-feature\\references\\skill-escalation.md",
+        "quote": "Team PI Objective sentences — SMART outcome language → pi-objectives."
+      },
+      "confidence_score": 0.85,
+      "notes": "PRDs stay in product-feature; team PI Objective sentences are drafted in pi-objectives."
     }
   ],
   "high_risk_refactor_sequences": [
@@ -1013,6 +1075,18 @@
       "suggested_safe_sequence": [
         "Keep spec output paths and templates backward compatible (or provide migration scripts).",
         "When changing spec output paths, update manifest source_globs and sample traces_to; keep legacy --project layout working."
+      ]
+    },
+    {
+      "id": "risk-0005",
+      "shared_capability": "Excel MCP (user-excel / user-excel-local) COM routing and filepath semantics",
+      "why_high_risk": "office-xlsx defaults to Excel MCP with a mandatory COM golden path; changes to filepath/full_name rules, workbook_transport, discovery tools, or tool schemas break SharePoint and open-workbook workflows.",
+      "downstream_skills": [
+        "office-xlsx"
+      ],
+      "suggested_safe_sequence": [
+        "Stabilize filepath, full_name, and workbook_transport contracts (excel_list_open_workbooks, include_routing_metadata, _meta.workbook_backend).",
+        "Validate COM golden path and Python/recalc.py fallbacks before changing MCP tool names or parameters."
       ]
     }
   ]

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-05-04T12:00:00Z",
+  "updated": "2026-09-15T12:00:00Z",
   "description": "Canonical project-level skill inventory for Ai-Vault. Source: Ai-Vault .claude/skills/skill-index.json. Used by Stories 01-04, 01-05, 01-06 and skill-set workflows for mapping, relationships, and artifact generation.",
   "environment_id": "ai-vault",
   "source_index_path": "C:\\Users\\vandenbb\\repos\\Ai-Agents\\obsidian\\Ai-Vault\\.claude\\skills\\skill-index.json",
@@ -50,22 +50,31 @@
       "indication": "thin-wrapper-user-level-or-external"
     },
     {
-      "name": "enterprise-model-store",
-      "path": "skills/enterprise-model-store",
-      "purpose_summary": "Ai-Vault project-level storage backend for the enterprise model: Neo4j read/write, ProposeModelUpdate, ValidationWorkflow, Obsidian note generation, and human-validation workflow.",
+      "name": "cai",
+      "path": "skills/cai",
+      "purpose_summary": "Ai-Vault Corporate AI Infrastructure entry point: routes vault reads, note edits, entity creation, graph queries, KuzuDB writes, folder structure, templates, PI-objective note placement, and migration maintenance.",
       "primary_triggers": [
-        "proposing model updates to Neo4j",
-        "validating model update packages",
-        "applying approved changes via write-cypher",
-        "creating Obsidian notes from Neo4j",
-        "resolving entity references by ID",
-        "managing the project ontology"
+        "any Ai-Vault task",
+        "where content belongs",
+        "trace strategy to code",
+        "entity_id",
+        "KuzuDB",
+        "frontmatter migration",
+        "scan vault",
+        "create epic",
+        "PI objectives",
+        "new product",
+        "apply to Kuzu"
       ],
       "workflows": [
-        "ProposeModelUpdate",
-        "ValidationWorkflow"
+        "read-and-search",
+        "edit-note",
+        "create-entity-note",
+        "create-relationship",
+        "validate-and-apply",
+        "migration-maintenance"
       ],
-      "tier": "deferred",
+      "tier": "always",
       "standard_version": "agent-skills-v1",
       "indication": "ai-vault-cai-specific"
     },
@@ -83,6 +92,27 @@
         "Feasibility",
         "GapPlacement",
         "ReleaseSync"
+      ],
+      "tier": "deferred",
+      "standard_version": "agent-skills-v1",
+      "indication": "ai-vault-cai-specific"
+    },
+    {
+      "name": "product-feature",
+      "path": "skills/product-feature",
+      "purpose_summary": "Governs product features from roadmap intent through draft PRD, PI readiness, feature-model alignment, and release handoff using CAI _feature-prd v4.0.",
+      "primary_triggers": [
+        "draft feature PRD",
+        "PRD for SN-xx",
+        "thin PRD from context",
+        "PI-ready PRD",
+        "split feature scope",
+        "roadmap to PRD"
+      ],
+      "workflows": [
+        "DraftFeature",
+        "ScopeAndSplit",
+        "PIReadinessReview"
       ],
       "tier": "deferred",
       "standard_version": "agent-skills-v1",
@@ -227,6 +257,90 @@
       "tier": "deferred",
       "standard_version": "agent-skills-v1",
       "indication": "ai-vault-cai-specific"
+    },
+    {
+      "name": "machinery-product-legal",
+      "path": "skills/machinery-product-legal",
+      "purpose_summary": "Layer 2 legal framework for physical products: EU Machinery Regulation, harmonised standards, PLD 2024 for hardware, supply contracts, OEM/integrator/rental models, UK/GCC variations. Depends on user-level legal-foundations.",
+      "primary_triggers": [
+        "physical products",
+        "CE marking",
+        "machinery compliance",
+        "hardware supply",
+        "product liability physical",
+        "OEM",
+        "integrator",
+        "rental",
+        "FAT",
+        "SAT",
+        "Machinery Regulation"
+      ],
+      "workflows": [
+        "MachineryRegulation",
+        "HarmonisedStandards",
+        "PhysicalProductLiability",
+        "HardwareSupplyContracts",
+        "OemIntegratorRental",
+        "EmeaJurisdictionVariations"
+      ],
+      "tier": "deferred",
+      "standard_version": "agent-skills-v1",
+      "indication": "generic-capability-globalizable"
+    },
+    {
+      "name": "software-product-legal",
+      "path": "skills/software-product-legal",
+      "purpose_summary": "Layer 2 legal framework for software: EU AI Act, Cyber Resilience Act, PLD 2024 software extension, licensing models, software EULAs, global deployment, software IP. Depends on user-level legal-foundations.",
+      "primary_triggers": [
+        "software products",
+        "SaaS",
+        "EULAs",
+        "AI Act",
+        "CRA",
+        "Cyber Resilience Act",
+        "software licensing",
+        "software liability",
+        "global software deployment",
+        "software IP"
+      ],
+      "workflows": [
+        "EuAiAct",
+        "CyberResilienceAct",
+        "SoftwareProductLiability",
+        "SoftwareLicensingModels",
+        "SoftwareEulaRequirements",
+        "GlobalSoftwareJurisdiction",
+        "SoftwareIpOwnership"
+      ],
+      "tier": "deferred",
+      "standard_version": "agent-skills-v1",
+      "indication": "generic-capability-globalizable"
+    },
+    {
+      "name": "integrated-systems-legal",
+      "path": "skills/integrated-systems-legal",
+      "purpose_summary": "Layer 2 legal framework for combined hardware/software: regulatory stacking, integrator vs seller, liability allocation, hybrid contract architecture, supply chain, document review mode. Depends on legal-foundations, machinery-product-legal, software-product-legal.",
+      "primary_triggers": [
+        "integrated systems",
+        "hardware software combined",
+        "system integrator liability",
+        "hybrid contracts",
+        "subcontractor chain",
+        "contract gap analysis",
+        "document review EULA SLA",
+        "software causes hardware failure"
+      ],
+      "workflows": [
+        "DocumentReview",
+        "RegulatoryStacking",
+        "IntegratorVsSeller",
+        "LiabilityAllocation",
+        "HybridContracts",
+        "SupplyChain"
+      ],
+      "tier": "deferred",
+      "standard_version": "agent-skills-v1",
+      "indication": "generic-capability-globalizable"
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
-  "generated": "2026-05-27T10:58:06.041538Z",
-  "totalSkills": 43,
+  "generated": "2026-09-15T12:21:22.135957Z",
+  "totalSkills": 45,
   "alwaysLoadedCount": 0,
-  "deferredCount": 43,
+  "deferredCount": 45,
   "skills": {
     "banner-design": {
       "name": "banner-design",
@@ -276,6 +276,34 @@
       ],
       "tier": "deferred"
     },
+    "legal-foundations": {
+      "name": "legal-foundations",
+      "path": "legal-foundations/SKILL.md",
+      "fullDescription": "Provides universal EU-focused legal information and cited analysis for B2B technology businesses: contract architecture, liability structures, EULA fundamentals, GDPR data protection, and product-vs-service distinctions. Defines the evidence and citation standard used by all legal advisory skills. Use when the user asks general legal questions, contract principles, \"is this legal\", governing law selection, GDPR or DPA questions, foundational liability questions, EULA enforceability, or any question that does not clearly belong to a specific product type (hardware, software, or integrated systems). Does not provide legal advice; outputs are legal information for qualified counsel review on high-stakes decisions.",
+      "triggers": [
+        "the user asks general legal questions",
+        "contract principles",
+        "is this legal",
+        "governing law selection",
+        "GDPR",
+        "DPA questions",
+        "foundational liability questions",
+        "EULA enforceability",
+        "any question that does not clearly belong to a specific product type (hardware",
+        "software"
+      ],
+      "workflows": [
+        "contract-architecture",
+        "liability-structures",
+        "eula-fundamentals",
+        "gdpr-data-protection",
+        "product-vs-service-distinction",
+        "citation-standard",
+        "prior-art",
+        "skill-escalation"
+      ],
+      "tier": "deferred"
+    },
     "low-poly-gen-mcp": {
       "name": "low-poly-gen-mcp",
       "path": "low-poly-gen-mcp/SKILL.md",
@@ -441,6 +469,28 @@
       ],
       "tier": "deferred"
     },
+    "pi-objectives": {
+      "name": "pi-objectives",
+      "path": "pi-objectives/SKILL.md",
+      "fullDescription": "Drafts, reviews, and improves SMART PI Objectives in English for any Agile Release Train team. Enforces outcome over output, a cap of three objectives per team per PI, and committed vs uncommitted labeling. Use when the user wants to write, review, or improve PI Objectives, PI goals, PI Ziel, SAFe team objectives, or PI Planning goals. Do not use for feature PRDs, sprint stories, or writing to Jira.",
+      "triggers": [
+        "the user wants to write",
+        "review",
+        "improve PI Objectives",
+        "PI goals",
+        "PI Ziel",
+        "SAFe team objectives",
+        "PI Planning goals. Do not use for feature PRDs",
+        "sprint stories",
+        "writing to Jira"
+      ],
+      "workflows": [
+        "draft-objectives",
+        "guideline",
+        "skill-escalation"
+      ],
+      "tier": "deferred"
+    },
     "product-knowledge-catalog": {
       "name": "product-knowledge-catalog",
       "path": "product-knowledge-catalog/SKILL.md",
@@ -481,19 +531,20 @@
     "project-planning": {
       "name": "project-planning",
       "path": "project-planning/SKILL.md",
-      "fullDescription": "Applies agile decomposition, traceability, and dependency-aware planning with a single source of truth per project: markdown epics/stories by default, or a delivery tracker (e.g. Linear, Jira) when configured—never both. Discovers specs/ADRs, shards into epics and stories, and validates plans. Use when agile planning, epic/story breakdown, shard PRD or spec, dependency ordering, Definition of Ready, story mapping, workflow init, LintPlan, ScanSources, manifest-driven planning paths, or planning review.",
+      "fullDescription": "Applies agile decomposition, traceability, and dependency-aware planning with one backlog SSOT per project: markdown files by default, or a delivery tracker (Linear, Jira, and others) when configured—never both. Discovers specs/ADRs, shards work using the configured platform's native types, and validates plans. Use when agile planning, epic/story breakdown, shard PRD or spec, Linear or Jira backlog, dependency ordering, Definition of Ready, story mapping, workflow init, LintPlan, ScanSources, or planning review.",
       "triggers": [
         "agile planning",
         "epic/story breakdown",
         "shard PRD",
         "spec",
+        "Linear",
+        "Jira backlog",
         "dependency ordering",
         "Definition of Ready",
         "story mapping",
         "workflow init",
         "LintPlan",
         "ScanSources",
-        "manifest-driven planning paths",
         "planning review"
       ],
       "workflows": [],
