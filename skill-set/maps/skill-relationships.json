@@ -1,7 +1,7 @@
 {
   "title": "Skill Relationship Map",
   "version": 2,
-  "updated": "2026-09-15T12:21:22.502331Z",
+  "updated": "2026-09-23T12:54:12.824967Z",
   "description": "Machine-readable map of relationships and dependencies between user-level and Ai-Vault project-level skills. Includes relationship types required by Story-01-05 and maps each to candidate Agent Graph edge types, with notes when the mapping is approximate (because the Agent Graph spec does not yet define skill→skill edge types beyond tool/workflow/agent usage). Curators should treat each skill's references/skill-escalation.md as primary boundary evidence when present.",
   "sources": {
     "user_level_skill_index": "C:\\Users\\vandenbb\\.claude\\skills\\skill-index.json",
@@ -82,6 +82,7 @@
       "document-deep-merge",
       "documentation-governance",
       "docx-documentation",
+      "e2e-testing",
       "enterprise-architecture",
       "fork-management",
       "legal-foundations",
@@ -93,6 +94,7 @@
       "office-xlsx",
       "open-source-community",
       "pdf-to-markdown",
+      "pdm-linear",
       "physio-fitness-coach",
       "pi-objectives",
       "product-knowledge-catalog",
@@ -109,8 +111,10 @@
       "software-architecture",
       "specification",
       "tech-documentation",
+      "test-strategy",
       "ui-styling",
       "ui-ux-pro-max",
+      "unit-testing",
       "ux-designer",
       "value-propositions",
       "version-control",
@@ -1015,6 +1019,62 @@
       },
       "confidence_score": 0.85,
       "notes": "PRDs stay in product-feature; team PI Objective sentences are drafted in pi-objectives."
+    },
+    {
+      "id": "rel-0063",
+      "from_skill": "pdm-linear",
+      "to_skill": "product-roadmap",
+      "relationship_type": "may_call_or_wrap",
+      "candidate_agent_graph_edge_type": "depends_on",
+      "mapping_is_approximate": true,
+      "evidence": {
+        "source_file": "pdm-linear/references/skill-escalation.md",
+        "quote": "If the user needs a **roadmap** (horizons, commitment vs forecast), run or cite `product-roadmap` first; then `pdm-roadmap-sync`."
+      },
+      "confidence_score": 0.9,
+      "notes": "pdm-linear syncs product-roadmap horizons into Linear initiatives via pdm-roadmap-sync workflow; roadmap decides what horizons, this skill mirrors into Linear."
+    },
+    {
+      "id": "rel-0064",
+      "from_skill": "pdm-linear",
+      "to_skill": "specification",
+      "relationship_type": "may_call_or_wrap",
+      "candidate_agent_graph_edge_type": "depends_on",
+      "mapping_is_approximate": true,
+      "evidence": {
+        "source_file": "pdm-linear/references/skill-escalation.md",
+        "quote": "If the user needs a **PRD written or sharpened**, use `specification`; then `pdm-prd-to-project`."
+      },
+      "confidence_score": 0.9,
+      "notes": "pdm-linear publishes PRD content as Linear documents via pdm-prd-to-project workflow; specification owns PRD authoring, this skill attaches/links approved PRDs."
+    },
+    {
+      "id": "rel-0065",
+      "from_skill": "pdm-linear",
+      "to_skill": "value-propositions",
+      "relationship_type": "may_call_or_wrap",
+      "candidate_agent_graph_edge_type": "depends_on",
+      "mapping_is_approximate": true,
+      "evidence": {
+        "source_file": "pdm-linear/references/skill-escalation.md",
+        "quote": "If the user needs **why this product wins**, use `value-propositions` before or beside initiative bootstrap."
+      },
+      "confidence_score": 0.85,
+      "notes": "pdm-linear may compose with value-propositions for value framing before bootstrapping initiatives; value-propositions feeds outcomes into initiative descriptions."
+    },
+    {
+      "id": "rel-0066",
+      "from_skill": "pdm-linear",
+      "to_skill": "project-planning",
+      "relationship_type": "may_call_or_wrap",
+      "candidate_agent_graph_edge_type": "depends_on",
+      "mapping_is_approximate": true,
+      "evidence": {
+        "source_file": "pdm-linear/references/skill-escalation.md",
+        "quote": "When milestones + PRD doc + framing are done, run `pdm-hand-to-po` and **stop**. Do not create issues \"to be helpful.\""
+      },
+      "confidence_score": 0.95,
+      "notes": "pdm-linear explicitly hands framed work to project-planning (PO) via pdm-hand-to-po workflow; PM never creates issues/cycles, PO owns issue backlog and cycle packing."
     }
   ],
   "high_risk_refactor_sequences": [
