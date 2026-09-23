@@ -10,15 +10,15 @@
 
 ## Prerequisites
 
-1. **Resolve ontology and project files**: Read `references/CrossSkillAndOntologySources.md` — load `ontology-v1.json` from **`enterprise-model-store`** when present.
-2. **Load existing model from Neo4j**: Use MCP `read-cypher`:
+1. **Resolve schema and project files**: Read `references/CrossSkillAndOntologySources.md` — load `assets/schema/cai-graph-schema.cypher` from **`cai`** when present.
+2. **Load existing model from Kuzu**: Use MCP `query`:
    ```cypher
    MATCH (n) RETURN n.id, n.title, n.archimate_type
    ```
    ```cypher
    MATCH (a)-[r]->(b) RETURN a.id, type(r), b.id
    ```
-3. For reference resolution: Use `ReferenceResolutionGuide.md` from **`enterprise-model-store`** when available.
+3. For reference resolution: Use `references/kuzu-mcp-guide.md` from **`cai`** when available.
 
 ## The Workflow
 

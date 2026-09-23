@@ -9,7 +9,7 @@ Use these patterns when orchestrating `tech-documentation`, `documentation`, `de
 | Concern | Skill |
 |---------|--------|
 | Classify text, extract entities, propose relationships, gap/quality, arc42/ArchiMate methodology | **`enterprise-architecture`** (global) |
-| `ontology-v1.json`, Neo4j MCP, validation/apply workflows, Obsidian from graph | **`enterprise-model-store`** (Ai-Vault / CAI project) |
+| `cai-graph-schema.cypher`, Kuzu MCP, validation/apply workflows, Obsidian from graph | **`cai`** (Ai-Vault / CAI project) |
 | Diagram formats and layout (draw.io, Excalidraw, Mermaid, …) | **`diagram`** |
 
 See also `references/CrossSkillAndOntologySources.md`.

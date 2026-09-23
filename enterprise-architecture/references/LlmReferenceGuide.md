@@ -40,7 +40,7 @@ Relationships use **target_id** (the target node’s `id`):
 
 - **Clear instructions**: This guide and `.claude/skills/enterprise-model-store/references/ReferenceResolutionGuide.md` (project-local)
 - **MCP tools**: get-schema, read-cypher, write-cypher
-- **Ontology**: project-local ontology at `.claude/skills/enterprise-model-store/references/ontology-v1.json` for entity/relationship types
+- **Graph schema**: project-local DDL at `.claude/skills/cai/assets/schema/cai-graph-schema.cypher` for node/relationship types
 
 ## Applying updates
 

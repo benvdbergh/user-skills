@@ -15,7 +15,7 @@ Global enterprise architecture skill that owns all ArchiMate + arc42 methodology
 
 **Invoke when:** user asks to model enterprise architecture, extract ArchiMate entities from text, propose relationships, classify enterprise content, run gap analysis, apply arc42 documentation structure, validate model quality, or apply visual best practices to architecture diagrams.
 
-> **Note on project-local ontology:** The live enterprise ontology (`ontology-v1.json`) lives in the project-local skill **`enterprise-model-store`** (e.g. `.claude/skills/enterprise-model-store/references/ontology-v1.json`). Load it when extracting entities or proposing relationships. The human-readable documentation is in `references/ontology-v1.md` (this skill). See `references/CrossSkillAndOntologySources.md` for the full split.
+> **Note on project-local graph schema:** The live Kuzu DDL (`cai-graph-schema.cypher`) lives in the project-local skill **`cai`** (e.g. `.claude/skills/cai/assets/schema/cai-graph-schema.cypher`). Load it when extracting entities or proposing relationships that will be persisted. Human-readable ArchiMate semantics: `references/ontology-v1.md` (this skill). See `references/CrossSkillAndOntologySources.md` for the full split.
 
 **Boundary with `software-architecture`:** This skill owns **enterprise / ArchiMate / arc42** methodology, metamodel projections, and model quality. The **`software-architecture`** skill owns **solution- and product-level** technical design, topology research for implementation, implementation readiness (PRD/UX/epics alignment), and lean ADR-style decision docs. When the user is designing **one system or service** to ship—not portfolio or enterprise-wide ontology work—prefer **`software-architecture`**.
 
@@ -50,7 +50,7 @@ Global enterprise architecture skill that owns all ArchiMate + arc42 methodology
 ## Standard Workflow (End-to-End)
 
 1. **Classify text** → `references/ClassifyText.md`
-2. **Extract entities** → `references/ExtractEntities.md` (loads project-local `ontology-v1.json`)
+2. **Extract entities** → `references/ExtractEntities.md` (loads project-local `cai-graph-schema.cypher` when available)
 3. **Propose relationships** → `references/ProposeRelationships.md`
 4. **Detect gaps** → `references/DetectModelGaps.md`
 5. **Apply visual layout** → `references/ApplyVisualBestPractices.md`
@@ -85,7 +85,7 @@ See `references/FourLayerStack.md` for complete details.
 | File | Purpose |
 |------|---------|
 | `references/ontology-v1.md` | Human-readable ArchiMate ontology documentation |
-| `references/CrossSkillAndOntologySources.md` | Where `ontology-v1.json` and companion files live (`enterprise-model-store`) |
+| `references/CrossSkillAndOntologySources.md` | Where graph schema and companion files live (`cai`) |
 | `references/ArchimateMappingGuide.md` | Consulting terminology to ArchiMate type mapping |
 | `references/LlmReferenceGuide.md` | LLM reference resolution guide |
 | `references/IntegrationPatterns-DiagramDocsEA.md` | Integration patterns: diagram, docs, EA methodology, and model store |
