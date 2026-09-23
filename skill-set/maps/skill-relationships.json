@@ -1,11 +1,11 @@
 {
   "title": "Skill Relationship Map",
   "version": 2,
-  "updated": "2026-09-23T12:54:12.824967Z",
+  "updated": "2026-09-23T15:22:18.461288Z",
   "description": "Machine-readable map of relationships and dependencies between user-level and Ai-Vault project-level skills. Includes relationship types required by Story-01-05 and maps each to candidate Agent Graph edge types, with notes when the mapping is approximate (because the Agent Graph spec does not yet define skill→skill edge types beyond tool/workflow/agent usage). Curators should treat each skill's references/skill-escalation.md as primary boundary evidence when present.",
   "sources": {
-    "user_level_skill_index": "C:\\Users\\vandenbb\\.claude\\skills\\skill-index.json",
-    "project_level_inventory": "C:\\Users\\vandenbb\\.claude\\skills\\skill-set\\catalog\\ai-vault-skill-inventory.json",
+    "user_level_skill_index": "C:\\Users\\benvd\\.claude\\skills\\skill-index.json",
+    "project_level_inventory": "C:\\Users\\benvd\\.claude\\skills\\skill-set\\catalog\\ai-vault-skill-inventory.json",
     "agent_graph_spec": "c:\\Users\\vandenbb\\.claude\\self\\spec\\northstart-agent_graph_architecture.md"
   },
   "edge_vocabulary_reference": {
@@ -75,6 +75,7 @@
       "brand",
       "ci-cd-governance",
       "code-discovery-for-docs",
+      "code-review-skill",
       "deep-research",
       "design",
       "design-system",
@@ -85,6 +86,7 @@
       "e2e-testing",
       "enterprise-architecture",
       "fork-management",
+      "interior-design-from-photos",
       "legal-foundations",
       "low-poly-gen-mcp",
       "minimalist-coding",
@@ -97,6 +99,12 @@
       "pdm-linear",
       "physio-fitness-coach",
       "pi-objectives",
+      "ponytail",
+      "ponytail-audit",
+      "ponytail-debt",
+      "ponytail-gain",
+      "ponytail-help",
+      "ponytail-review",
       "product-knowledge-catalog",
       "product-roadmap",
       "project-planning",
@@ -1075,6 +1083,76 @@
       },
       "confidence_score": 0.95,
       "notes": "pdm-linear explicitly hands framed work to project-planning (PO) via pdm-hand-to-po workflow; PM never creates issues/cycles, PO owns issue backlog and cycle packing."
+    },
+    {
+      "id": "rel-0067",
+      "from_skill": "ponytail",
+      "to_skill": "minimalist-coding",
+      "relationship_type": "overlaps_or_duplicates_capability",
+      "candidate_agent_graph_edge_type": "depends_on",
+      "mapping_is_approximate": true,
+      "evidence": {
+        "source_file": "C:\\Users\\benvd\\.claude\\skills\\skill-set\\vendor\\ponytail\\skill-escalation.md",
+        "quote": "Overlaps minimalist-coding on minimalism—ponytail is behavioral mode; minimalist-coding is workflow/standards."
+      },
+      "confidence_score": 0.85,
+      "notes": "Both push minimal solutions; route structured YAGNI/DDD workflow to minimalist-coding, lazy mode to ponytail."
+    },
+    {
+      "id": "rel-0068",
+      "from_skill": "ponytail-review",
+      "to_skill": "code-review-skill",
+      "relationship_type": "may_call_or_wrap",
+      "candidate_agent_graph_edge_type": "depends_on",
+      "mapping_is_approximate": true,
+      "evidence": {
+        "source_file": "C:\\Users\\benvd\\.claude\\skills\\skill-set\\vendor\\ponytail-review\\skill-escalation.md",
+        "quote": "Complements code-review-skill: complexity vs correctness lenses."
+      },
+      "confidence_score": 0.9,
+      "notes": "ponytail-review hunts over-engineering only; code-review-skill owns correctness, security, and performance review."
+    },
+    {
+      "id": "rel-0069",
+      "from_skill": "ponytail-audit",
+      "to_skill": "ponytail-review",
+      "relationship_type": "specialized_version_of",
+      "candidate_agent_graph_edge_type": "depends_on",
+      "mapping_is_approximate": true,
+      "evidence": {
+        "source_file": "C:\\Users\\benvd\\.claude\\skills\\skill-set\\vendor\\ponytail-audit\\skill-escalation.md",
+        "quote": "Diff-scoped complexity review → ponytail-review."
+      },
+      "confidence_score": 0.85,
+      "notes": "Same review tags; ponytail-audit is repo-wide, ponytail-review is diff-scoped."
+    },
+    {
+      "id": "rel-0070",
+      "from_skill": "ponytail-debt",
+      "to_skill": "ponytail",
+      "relationship_type": "may_call_or_wrap",
+      "candidate_agent_graph_edge_type": "depends_on",
+      "mapping_is_approximate": true,
+      "evidence": {
+        "source_file": "C:\\Users\\benvd\\.claude\\skills\\skill-set\\vendor\\ponytail-debt\\skill-escalation.md",
+        "quote": "Creating ponytail markers during coding → ponytail."
+      },
+      "confidence_score": 0.9,
+      "notes": "ponytail-debt scans ponytail: comments left by ponytail mode."
+    },
+    {
+      "id": "rel-0071",
+      "from_skill": "ponytail-gain",
+      "to_skill": "ponytail-debt",
+      "relationship_type": "may_call_or_wrap",
+      "candidate_agent_graph_edge_type": "depends_on",
+      "mapping_is_approximate": true,
+      "evidence": {
+        "source_file": "C:\\Users\\benvd\\.claude\\skills\\skill-set\\vendor\\ponytail-gain\\skill-escalation.md",
+        "quote": "User wants this repo's deferred items → ponytail-debt."
+      },
+      "confidence_score": 0.85,
+      "notes": "ponytail-gain shows benchmark medians; points to ponytail-debt for per-repo deferred shortcuts."
     }
   ],
   "high_risk_refactor_sequences": [

@@ -1,8 +1,8 @@
 {
-  "generated": "2026-09-23T12:54:12.653758Z",
-  "totalSkills": 49,
+  "generated": "2026-09-23T15:22:18.230067Z",
+  "totalSkills": 57,
   "alwaysLoadedCount": 0,
-  "deferredCount": 49,
+  "deferredCount": 57,
   "skills": {
     "banner-design": {
       "name": "banner-design",
@@ -80,6 +80,27 @@
         "diagrams",
         "wants to trace features to code artifacts",
         "requests documentation-aware change impact for a branch"
+      ],
+      "workflows": [],
+      "tier": "deferred"
+    },
+    "code-review-skill": {
+      "name": "code-review-skill",
+      "path": "code-review-skill/SKILL.md",
+      "fullDescription": "Provides comprehensive code review guidance for React 19, Vue 3, Angular 17+, Svelte 5, Rust, TypeScript, Java, Java 8, PHP, Ruby, Rails, Python, Django, FastAPI, Go, C#/.NET, Kotlin, Swift, Dart, Flutter, NestJS, C/C++, Zig, CSS/Less/Sass, Qt, and more. Covers architecture review, performance review, security audit, code quality anti-patterns, and common bugs across all ecosystems. Use when: reviewing pull requests, conducting PR reviews, code review, reviewing code changes, establishing review standards, mentoring developers, architecture reviews, security audits, performance reviews, checking code quality, finding bugs, giving feedback on code.",
+      "triggers": [
+        "reviewing pull requests",
+        "conducting PR reviews",
+        "code review",
+        "reviewing code changes",
+        "establishing review standards",
+        "mentoring developers",
+        "architecture reviews",
+        "security audits",
+        "performance reviews",
+        "checking code quality",
+        "finding bugs",
+        "giving feedback on code"
       ],
       "workflows": [],
       "tier": "deferred"
@@ -292,6 +313,25 @@
         "contribute-upstream-pr",
         "fork-policy-review"
       ],
+      "tier": "deferred"
+    },
+    "interior-design-from-photos": {
+      "name": "interior-design-from-photos",
+      "path": "interior-design-from-photos/SKILL.md",
+      "fullDescription": "Redesigns interior spaces from one or more reference photos using professional site-analysis practices, structured design briefs, and platform-aware AI prompt templates. Use when the user uploads room photos, asks to redesign or restyle a space, virtual staging, room makeover from photo, interior AI prompts, or photo-based decor refresh. Does not own construction documents, structural engineering, procurement, or full brand/CIP work.",
+      "triggers": [
+        "the user uploads room photos",
+        "asks to redesign",
+        "restyle a space",
+        "virtual staging",
+        "room makeover from photo",
+        "interior AI prompts",
+        "photo-based decor refresh. Does not own construction documents",
+        "structural engineering",
+        "procurement",
+        "full brand/CIP work"
+      ],
+      "workflows": [],
       "tier": "deferred"
     },
     "legal-foundations": {
@@ -523,6 +563,113 @@
         "guideline",
         "skill-escalation"
       ],
+      "tier": "deferred"
+    },
+    "ponytail": {
+      "name": "ponytail",
+      "path": "ponytail/SKILL.md",
+      "fullDescription": "Forces the laziest solution that actually works, simplest, shortest, most minimal. Channels a senior dev who has seen everything: question whether the task needs to exist at all (YAGNI), reach for the standard library before custom code, native platform features before dependencies, one line before fifty. Supports intensity levels: lite, full (default), ultra. Use on ANY coding task: writing, adding, refactoring, fixing, reviewing, or designing code, and choosing libraries or dependencies. Also use whenever the user says \"ponytail\", \"be lazy\", \"lazy mode\", \"simplest solution\", \"minimal solution\", \"yagni\", \"do less\", or \"shortest path\", or complains about over-engineering, bloat, boilerplate, or unnecessary dependencies. Do NOT use for non-coding requests (general knowledge, prose, translation, summaries, recipes).",
+      "triggers": [
+        "ever the user says \"ponytail",
+        "be lazy",
+        "lazy mode",
+        "simplest solution",
+        "minimal solution",
+        "yagni",
+        "do less",
+        "shortest path",
+        "complains about over-engineering",
+        "bloat",
+        "boilerplate",
+        "unnecessary dependencies. Do NOT use for non-coding requests (general knowledge",
+        "prose",
+        "translation",
+        "summaries",
+        "recipes)"
+      ],
+      "workflows": [],
+      "tier": "deferred"
+    },
+    "ponytail-audit": {
+      "name": "ponytail-audit",
+      "path": "ponytail-audit/SKILL.md",
+      "fullDescription": "Whole-repo audit for over-engineering. Like ponytail-review, but scans the entire codebase instead of a diff: a ranked list of what to delete, simplify, or replace with stdlib/native equivalents. Use when the user says \"audit this codebase\", \"audit for over-engineering\", \"what can I delete from this repo\", \"find bloat\", \"ponytail-audit\", or \"/ponytail-audit\". One-shot report, does not apply fixes.",
+      "triggers": [
+        "the user says \"audit this codebase",
+        "audit for over-engineering",
+        "what can I delete from this repo",
+        "find bloat",
+        "ponytail-audit",
+        "/ponytail-audit\". One-shot report",
+        "does not apply fixes"
+      ],
+      "workflows": [],
+      "tier": "deferred"
+    },
+    "ponytail-debt": {
+      "name": "ponytail-debt",
+      "path": "ponytail-debt/SKILL.md",
+      "fullDescription": "Harvest every `ponytail:` comment in the codebase into a debt ledger, so the deliberate shortcuts and deferrals ponytail leaves behind get tracked instead of rotting into \"later means never\". Use when the user says \"ponytail debt\", \"/ponytail-debt\", \"what did ponytail defer\", \"list the shortcuts\", \"ponytail ledger\", or \"what did we mark to do later\". One-shot report, changes nothing.",
+      "triggers": [
+        "the user says \"ponytail debt",
+        "/ponytail-debt",
+        "what did ponytail defer",
+        "list the shortcuts",
+        "ponytail ledger",
+        "what did we mark to do later\". One-shot report",
+        "changes nothing"
+      ],
+      "workflows": [],
+      "tier": "deferred"
+    },
+    "ponytail-gain": {
+      "name": "ponytail-gain",
+      "path": "ponytail-gain/SKILL.md",
+      "fullDescription": "Show ponytail's measured impact as a compact scoreboard: less code, less cost, more speed, from the benchmark medians. One-shot display, not a persistent mode, and not a per-repo number. Trigger: /ponytail-gain, \"ponytail gain\", \"what does ponytail save\", \"show ponytail impact\", \"ponytail scoreboard\".",
+      "triggers": [
+        "Show ponytail's measured impact as a compact scoreboard: less code",
+        "less cost",
+        "more speed",
+        "from the benchmark medians. One-shot display",
+        "not a persistent mode",
+        "and not a per-repo number. Trigger: /ponytail-gain",
+        "ponytail gain",
+        "what does ponytail save",
+        "show ponytail impact",
+        "ponytail scoreboard"
+      ],
+      "workflows": [],
+      "tier": "deferred"
+    },
+    "ponytail-help": {
+      "name": "ponytail-help",
+      "path": "ponytail-help/SKILL.md",
+      "fullDescription": "Quick-reference card for all ponytail modes, skills, and commands. One-shot display, not a persistent mode. Trigger: /ponytail-help, \"ponytail help\", \"what ponytail commands\", \"how do I use ponytail\".",
+      "triggers": [
+        "Quick-reference card for all ponytail modes",
+        "skills",
+        "and commands. One-shot display",
+        "not a persistent mode. Trigger: /ponytail-help",
+        "ponytail help",
+        "what ponytail commands",
+        "how do I use ponytail"
+      ],
+      "workflows": [],
+      "tier": "deferred"
+    },
+    "ponytail-review": {
+      "name": "ponytail-review",
+      "path": "ponytail-review/SKILL.md",
+      "fullDescription": "Code review focused exclusively on over-engineering. Finds what to delete: reinvented standard library, unneeded dependencies, speculative abstractions, dead flexibility. One line per finding: location, what to cut, what replaces it. Use when the user says \"review for over-engineering\", \"what can we delete\", \"is this over-engineered\", \"simplify review\", or invokes /ponytail-review. Complements correctness-focused review, this one only hunts complexity.",
+      "triggers": [
+        "the user says \"review for over-engineering",
+        "what can we delete",
+        "is this over-engineered",
+        "simplify review",
+        "invokes /ponytail-review. Complements correctness-focused review",
+        "this one only hunts complexity"
+      ],
+      "workflows": [],
       "tier": "deferred"
     },
     "product-knowledge-catalog": {

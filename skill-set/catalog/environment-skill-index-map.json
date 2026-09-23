@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-09-04T00:00:00Z",
+  "updated": "2026-09-23T00:00:00Z",
   "description": "Single source of truth for all environments that use the agentic system and their local skill-index paths. Used by skill-set workflows (inventory refresh, Story 01-02, 01-06) to discover and update skill indexes.",
   "environments": [
     {
@@ -23,6 +23,13 @@
       "path": "c:\\Users\\vandenbb\\repos\\Stackfleet-integration",
       "skill_index_path": "c:\\Users\\vandenbb\\repos\\Stackfleet-integration\\.claude\\skills\\skill-index.json",
       "display_name": "Stackfleet-integration"
+    },
+    {
+      "id": "kontrakt",
+      "scope": "vault",
+      "path": "c:\\Users\\benvd\\repo\\Kontrakt",
+      "skill_index_path": "c:\\Users\\benvd\\repo\\Kontrakt\\.claude\\skills\\skill-index.json",
+      "display_name": "Kontrakt"
     }
   ]
 }

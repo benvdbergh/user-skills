@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-05-17T00:00:00Z",
+  "updated": "2026-06-29T00:00:00Z",
   "description": "Registry of third-party (upstream) skills installed under the user skills root. Embedding metadata lives in skill-set; skill bodies stay in upstream repos for easy git pull or submodule update.",
   "skills": [
     {
@@ -18,6 +18,120 @@
       "lint_profile": "vendor",
       "last_synced_commit": "eb12fb2",
       "notes": "Folder name matches upstream install path; YAML name differs by design. Do not canonicalize reference/ to references/ without forking upstream."
+    },
+    {
+      "id": "ponytail",
+      "folder": "ponytail",
+      "yaml_name": "ponytail",
+      "upstream": {
+        "url": "https://github.com/DietrichGebert/ponytail.git",
+        "default_branch": "main",
+        "monorepo_submodule": "ponytail-upstream",
+        "skills_path": "skills/ponytail"
+      },
+      "install": "git_submodule_plus_junction",
+      "link_script": "skill-set/scripts/link-ponytail-vendor.ps1",
+      "sidecar": "skill-set/vendor/ponytail",
+      "scope": "user",
+      "cluster": "governance",
+      "lint_profile": "vendor",
+      "last_synced_commit": "bc9ee94",
+      "notes": "Junction from skills root to ponytail-upstream/skills/ponytail. See skill-set/vendor/ponytail/integration.md."
+    },
+    {
+      "id": "ponytail-audit",
+      "folder": "ponytail-audit",
+      "yaml_name": "ponytail-audit",
+      "upstream": {
+        "url": "https://github.com/DietrichGebert/ponytail.git",
+        "default_branch": "main",
+        "monorepo_submodule": "ponytail-upstream",
+        "skills_path": "skills/ponytail-audit"
+      },
+      "install": "git_submodule_plus_junction",
+      "link_script": "skill-set/scripts/link-ponytail-vendor.ps1",
+      "sidecar": "skill-set/vendor/ponytail-audit",
+      "scope": "user",
+      "cluster": "governance",
+      "lint_profile": "vendor",
+      "last_synced_commit": "bc9ee94",
+      "notes": "Shares ponytail-upstream submodule with other ponytail vendor skills."
+    },
+    {
+      "id": "ponytail-debt",
+      "folder": "ponytail-debt",
+      "yaml_name": "ponytail-debt",
+      "upstream": {
+        "url": "https://github.com/DietrichGebert/ponytail.git",
+        "default_branch": "main",
+        "monorepo_submodule": "ponytail-upstream",
+        "skills_path": "skills/ponytail-debt"
+      },
+      "install": "git_submodule_plus_junction",
+      "link_script": "skill-set/scripts/link-ponytail-vendor.ps1",
+      "sidecar": "skill-set/vendor/ponytail-debt",
+      "scope": "user",
+      "cluster": "governance",
+      "lint_profile": "vendor",
+      "last_synced_commit": "bc9ee94",
+      "notes": "Shares ponytail-upstream submodule with other ponytail vendor skills."
+    },
+    {
+      "id": "ponytail-gain",
+      "folder": "ponytail-gain",
+      "yaml_name": "ponytail-gain",
+      "upstream": {
+        "url": "https://github.com/DietrichGebert/ponytail.git",
+        "default_branch": "main",
+        "monorepo_submodule": "ponytail-upstream",
+        "skills_path": "skills/ponytail-gain"
+      },
+      "install": "git_submodule_plus_junction",
+      "link_script": "skill-set/scripts/link-ponytail-vendor.ps1",
+      "sidecar": "skill-set/vendor/ponytail-gain",
+      "scope": "user",
+      "cluster": "governance",
+      "lint_profile": "vendor",
+      "last_synced_commit": "bc9ee94",
+      "notes": "Shares ponytail-upstream submodule with other ponytail vendor skills."
+    },
+    {
+      "id": "ponytail-help",
+      "folder": "ponytail-help",
+      "yaml_name": "ponytail-help",
+      "upstream": {
+        "url": "https://github.com/DietrichGebert/ponytail.git",
+        "default_branch": "main",
+        "monorepo_submodule": "ponytail-upstream",
+        "skills_path": "skills/ponytail-help"
+      },
+      "install": "git_submodule_plus_junction",
+      "link_script": "skill-set/scripts/link-ponytail-vendor.ps1",
+      "sidecar": "skill-set/vendor/ponytail-help",
+      "scope": "user",
+      "cluster": "governance",
+      "lint_profile": "vendor",
+      "last_synced_commit": "bc9ee94",
+      "notes": "Shares ponytail-upstream submodule with other ponytail vendor skills."
+    },
+    {
+      "id": "ponytail-review",
+      "folder": "ponytail-review",
+      "yaml_name": "ponytail-review",
+      "upstream": {
+        "url": "https://github.com/DietrichGebert/ponytail.git",
+        "default_branch": "main",
+        "monorepo_submodule": "ponytail-upstream",
+        "skills_path": "skills/ponytail-review"
+      },
+      "install": "git_submodule_plus_junction",
+      "link_script": "skill-set/scripts/link-ponytail-vendor.ps1",
+      "sidecar": "skill-set/vendor/ponytail-review",
+      "scope": "user",
+      "cluster": "governance",
+      "lint_profile": "vendor",
+      "last_synced_commit": "bc9ee94",
+      "notes": "Shares ponytail-upstream submodule with other ponytail vendor skills."
     }
   ]
 }

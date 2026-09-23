@@ -1,3 +1,6 @@
 [submodule "code-review-skill"]
 	path = code-review-skill
 	url = https://github.com/awesome-skills/code-review-skill.git
+[submodule "ponytail-upstream"]
+	path = ponytail-upstream
+	url = https://github.com/DietrichGebert/ponytail.git
