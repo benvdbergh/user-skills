@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-06-29T00:00:00Z",
+  "updated": "2026-09-28T00:00:00Z",
   "description": "Registry of third-party (upstream) skills installed under the user skills root. Embedding metadata lives in skill-set; skill bodies stay in upstream repos for easy git pull or submodule update.",
   "skills": [
     {
@@ -132,6 +132,22 @@
       "lint_profile": "vendor",
       "last_synced_commit": "bc9ee94",
       "notes": "Shares ponytail-upstream submodule with other ponytail vendor skills."
+    },
+    {
+      "id": "coolify-ops",
+      "folder": "coolify-ops",
+      "yaml_name": "coolify-ops",
+      "upstream": {
+        "url": "https://github.com/hifizz/coolify-ops-skill.git",
+        "default_branch": "main"
+      },
+      "install": "git_submodule",
+      "sidecar": "skill-set/vendor/coolify-ops",
+      "scope": "user",
+      "cluster": "orchestration",
+      "lint_profile": "vendor",
+      "last_synced_commit": "76c9db7",
+      "notes": "Submodule folder named after YAML name (upstream repo is coolify-ops-skill). Operates the local self-hosted Coolify via the coolify CLI."
     }
   ]
 }

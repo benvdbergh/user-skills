@@ -1,8 +1,8 @@
 {
   "generated": "2026-09-23T15:22:18.230067Z",
-  "totalSkills": 57,
+  "totalSkills": 58,
   "alwaysLoadedCount": 0,
-  "deferredCount": 57,
+  "deferredCount": 58,
   "skills": {
     "banner-design": {
       "name": "banner-design",
@@ -101,6 +101,37 @@
         "checking code quality",
         "finding bugs",
         "giving feedback on code"
+      ],
+      "workflows": [],
+      "tier": "deferred"
+    },
+    "coolify-ops": {
+      "name": "coolify-ops",
+      "path": "coolify-ops/SKILL.md",
+      "fullDescription": "Drive the official coolify CLI to remotely operate a self-hosted Coolify instance — deploy, operate, and troubleshoot apps / services / databases. Use this skill whenever the user wants to deploy, restart, redeploy, roll back, check logs or deployment status, scale or adjust resources, bind a domain, add/change/sync environment variables, create or back up databases, expose a database port, or troubleshoot any resource on a Coolify instance — including English phrases like \"deploy to Coolify\", \"restart that service\", \"check the deploy logs\", \"sync env vars to production\", \"roll back to the previous version\", \"expose the database port\", or Chinese phrases like \"部署到 Coolify\"、\"重启那个服务\"、\"看下部署日志\"、\"查部署状态\"、\"同步环境变量到线上\"、\"加个环境变量\"、\"给它绑个域名\"、\"扩容/调一下资源\"、\"备份数据库\"、\"回滚到上一个版本\"、\"把数据库端口暴露出去\"、\"Coolify 上那个 app 挂了\"，or when they mention a Coolify app/service/database UUID and want an operation performed. Also trigger when the user wants to set up the coolify CLI for the first time or add a new Coolify context.",
+      "triggers": [
+        "Drive the official coolify CLI to remotely operate a self-hosted Coolify instance — deploy",
+        "operate",
+        "and troubleshoot apps / services / databases. Use this skill whenever the user wants to deploy",
+        "restart",
+        "redeploy",
+        "roll back",
+        "check logs",
+        "deployment status",
+        "scale",
+        "adjust resources",
+        "bind a domain",
+        "add/change/sync environment variables",
+        "create",
+        "back up databases",
+        "expose a database port",
+        "troubleshoot any resource on a Coolify instance — including English phrases like \"deploy to Coolify",
+        "restart that service",
+        "check the deploy logs",
+        "sync env vars to production",
+        "roll back to the previous version",
+        "expose the database port",
+        "add a new Coolify context"
       ],
       "workflows": [],
       "tier": "deferred"

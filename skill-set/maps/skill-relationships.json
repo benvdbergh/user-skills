@@ -76,6 +76,7 @@
       "ci-cd-governance",
       "code-discovery-for-docs",
       "code-review-skill",
+      "coolify-ops",
       "deep-research",
       "design",
       "design-system",
@@ -1153,6 +1154,48 @@
       },
       "confidence_score": 0.85,
       "notes": "ponytail-gain shows benchmark medians; points to ponytail-debt for per-repo deferred shortcuts."
+    },
+    {
+      "id": "rel-0072",
+      "from_skill": "coolify-ops",
+      "to_skill": "minimalist-coding",
+      "relationship_type": "may_call_or_wrap",
+      "candidate_agent_graph_edge_type": "depends_on",
+      "mapping_is_approximate": true,
+      "evidence": {
+        "source_file": "C:\\Users\\benvd\\.claude\\skills\\skill-set\\vendor\\coolify-ops\\skill-escalation.md",
+        "quote": "Deploy failure traced to application code → minimalist-coding"
+      },
+      "confidence_score": 0.85,
+      "notes": "Coolify-ops diagnoses build/runtime failures; code fixes go to minimalist-coding."
+    },
+    {
+      "id": "rel-0073",
+      "from_skill": "coolify-ops",
+      "to_skill": "ci-cd-governance",
+      "relationship_type": "may_call_or_wrap",
+      "candidate_agent_graph_edge_type": "depends_on",
+      "mapping_is_approximate": true,
+      "evidence": {
+        "source_file": "C:\\Users\\benvd\\.claude\\skills\\skill-set\\vendor\\coolify-ops\\skill-escalation.md",
+        "quote": "CI/CD pipeline design (GitHub Actions, required checks) that triggers deploys → ci-cd-governance"
+      },
+      "confidence_score": 0.8,
+      "notes": "Complementary: pipeline side vs deploy-target side."
+    },
+    {
+      "id": "rel-0074",
+      "from_skill": "coolify-ops",
+      "to_skill": "software-architecture",
+      "relationship_type": "may_call_or_wrap",
+      "candidate_agent_graph_edge_type": "depends_on",
+      "mapping_is_approximate": true,
+      "evidence": {
+        "source_file": "C:\\Users\\benvd\\.claude\\skills\\skill-set\\vendor\\coolify-ops\\skill-escalation.md",
+        "quote": "Deployment topology / platform architecture decisions → software-architecture"
+      },
+      "confidence_score": 0.75,
+      "notes": "Hosting and service-layout decisions escalate to architecture."
     }
   ],
   "high_risk_refactor_sequences": [

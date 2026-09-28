@@ -4,3 +4,6 @@
 [submodule "ponytail-upstream"]
 	path = ponytail-upstream
 	url = https://github.com/DietrichGebert/ponytail.git
+[submodule "coolify-ops"]
+	path = coolify-ops
+	url = https://github.com/hifizz/coolify-ops-skill.git
