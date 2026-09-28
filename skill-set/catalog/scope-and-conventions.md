@@ -68,12 +68,4 @@ So: **clusters = grouping of skills → Skill nodes**; **context sources (docs, 
 
 ---
 
-## 4. Stability for downstream stories
-
-- **Story 01-04 (scope analysis):** Use §1 and §2 to classify each skill as user-level or project-based; use §3 only for optional cluster tags.
-- **Story 01-05 (relationships):** Use §1 and §2 for scope when defining skill–skill or skill–context relationships; use §3 when attaching skills to Agent Graph Skill/Context regions.
-- Do **not** redefine “user-level”, “project-based”, or cluster semantics in 01-04 or 01-05; cite this document instead.
-
----
-
 *Last updated: 2026-03-11. Owner: skill-set catalog.*

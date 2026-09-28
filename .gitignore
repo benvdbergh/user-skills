@@ -19,10 +19,5 @@ recordings/
 Thumbs.db
 .generated/
 
-# Ponytail vendor junctions (bodies live in ponytail-upstream submodule)
-/ponytail/
-/ponytail-audit/
-/ponytail-debt/
-/ponytail-gain/
-/ponytail-help/
-/ponytail-review/
+# Claude Code account-synced skills (managed automatically)
+synced/
