@@ -20,6 +20,7 @@
 | Markdown or long-form report as primary output | `tech-documentation` |
 | Branded Word/PDF from model | `kion-docx`, `docx-documentation`, `office-pdf` as appropriate |
 | Market sizing / segmentation narrative | `market-segmentation-research` (data may still land in xlsx) |
+| Automation Planner software components, prices, or commissioning efforts | `ap-register` (Ai-Vault). This skill still owns the Excel calls. |
 | Repo or CI concerns | `ci-cd-governance`, `repo-docs` |
 
 ## MCP availability

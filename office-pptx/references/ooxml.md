@@ -1,8 +1,8 @@
 # PPTX OOXML reference (vendored)
 
-Vendored from the upstream `claude-office-skills` repo to keep `office-pptx/SKILL.md` concise.
+Deprecated for new PowerPoint work. Execution goes through the powerpoint MCP. See `legacy-python-pptx.md`. Do not unpack or edit PPTX XML as the default path.
 
-Primary use: when a workflow requires unpack/edit/pack of a `.pptx` and you need element ordering, relationship, and schema tips.
+Vendored from the upstream `claude-office-skills` repo. Kept so older notes that name this file still resolve.
 
 ---
 

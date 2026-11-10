@@ -1,8 +1,8 @@
 {
-  "generated": "2026-09-23T15:22:18.230067Z",
-  "totalSkills": 58,
+  "generated": "2026-11-10T14:06:26.803679Z",
+  "totalSkills": 52,
   "alwaysLoadedCount": 0,
-  "deferredCount": 58,
+  "deferredCount": 52,
   "skills": {
     "banner-design": {
       "name": "banner-design",
@@ -469,16 +469,22 @@
     "office-pptx": {
       "name": "office-pptx",
       "path": "office-pptx/SKILL.md",
-      "fullDescription": "PowerPoint (.pptx) creation, editing, and analysis for Office automation, including template-based slide duplication/reordering, text inventory + safe replacement, and HTML→PPTX generation with visual validation. Use when the user says \"create a deck\", \"update this PowerPoint\", \"replace text in PPTX\", \"reorder slides\", \"generate slide thumbnails\", or needs PPTX OOXML unpack/edit/pack workflows.",
+      "fullDescription": "Default skill for all PowerPoint work. Drives the powerpoint MCP (config key powerpoint, Cursor namespace user-powerpoint) to create, edit, and visually check .pptx slide decks in Microsoft PowerPoint on Windows. Use when the user mentions PowerPoint, pptx, slide deck, presentation, slides, or a .pptx file. KION-branded decks escalate to kion-pptx. Do not use for Word documents or Excel workbooks.",
       "triggers": [
-        "the user says \"create a deck",
-        "update this PowerPoint",
-        "replace text in PPTX",
-        "reorder slides",
-        "generate slide thumbnails",
-        "needs PPTX OOXML unpack/edit/pack workflows"
+        "the user mentions PowerPoint",
+        "pptx",
+        "slide deck",
+        "presentation",
+        "slides",
+        "a .pptx file. KION-branded decks escalate to kion-pptx. Do not use for Word documents",
+        "Excel workbooks"
       ],
-      "workflows": [],
+      "workflows": [
+        "mcp-tools",
+        "content-formatting",
+        "skill-escalation",
+        "legacy-python-pptx"
+      ],
       "tier": "deferred"
     },
     "office-xlsx": {
@@ -572,135 +578,6 @@
         "session",
         "document"
       ],
-      "tier": "deferred"
-    },
-    "pi-objectives": {
-      "name": "pi-objectives",
-      "path": "pi-objectives/SKILL.md",
-      "fullDescription": "Drafts, reviews, and improves SMART PI Objectives in English for any Agile Release Train team. Enforces outcome over output, a cap of three objectives per team per PI, and committed vs uncommitted labeling. Use when the user wants to write, review, or improve PI Objectives, PI goals, PI Ziel, SAFe team objectives, or PI Planning goals. Do not use for feature PRDs, sprint stories, or writing to Jira.",
-      "triggers": [
-        "the user wants to write",
-        "review",
-        "improve PI Objectives",
-        "PI goals",
-        "PI Ziel",
-        "SAFe team objectives",
-        "PI Planning goals. Do not use for feature PRDs",
-        "sprint stories",
-        "writing to Jira"
-      ],
-      "workflows": [
-        "draft-objectives",
-        "guideline",
-        "skill-escalation"
-      ],
-      "tier": "deferred"
-    },
-    "ponytail": {
-      "name": "ponytail",
-      "path": "ponytail/SKILL.md",
-      "fullDescription": "Forces the laziest solution that actually works, simplest, shortest, most minimal. Channels a senior dev who has seen everything: question whether the task needs to exist at all (YAGNI), reach for the standard library before custom code, native platform features before dependencies, one line before fifty. Supports intensity levels: lite, full (default), ultra. Use on ANY coding task: writing, adding, refactoring, fixing, reviewing, or designing code, and choosing libraries or dependencies. Also use whenever the user says \"ponytail\", \"be lazy\", \"lazy mode\", \"simplest solution\", \"minimal solution\", \"yagni\", \"do less\", or \"shortest path\", or complains about over-engineering, bloat, boilerplate, or unnecessary dependencies. Do NOT use for non-coding requests (general knowledge, prose, translation, summaries, recipes).",
-      "triggers": [
-        "ever the user says \"ponytail",
-        "be lazy",
-        "lazy mode",
-        "simplest solution",
-        "minimal solution",
-        "yagni",
-        "do less",
-        "shortest path",
-        "complains about over-engineering",
-        "bloat",
-        "boilerplate",
-        "unnecessary dependencies. Do NOT use for non-coding requests (general knowledge",
-        "prose",
-        "translation",
-        "summaries",
-        "recipes)"
-      ],
-      "workflows": [],
-      "tier": "deferred"
-    },
-    "ponytail-audit": {
-      "name": "ponytail-audit",
-      "path": "ponytail-audit/SKILL.md",
-      "fullDescription": "Whole-repo audit for over-engineering. Like ponytail-review, but scans the entire codebase instead of a diff: a ranked list of what to delete, simplify, or replace with stdlib/native equivalents. Use when the user says \"audit this codebase\", \"audit for over-engineering\", \"what can I delete from this repo\", \"find bloat\", \"ponytail-audit\", or \"/ponytail-audit\". One-shot report, does not apply fixes.",
-      "triggers": [
-        "the user says \"audit this codebase",
-        "audit for over-engineering",
-        "what can I delete from this repo",
-        "find bloat",
-        "ponytail-audit",
-        "/ponytail-audit\". One-shot report",
-        "does not apply fixes"
-      ],
-      "workflows": [],
-      "tier": "deferred"
-    },
-    "ponytail-debt": {
-      "name": "ponytail-debt",
-      "path": "ponytail-debt/SKILL.md",
-      "fullDescription": "Harvest every `ponytail:` comment in the codebase into a debt ledger, so the deliberate shortcuts and deferrals ponytail leaves behind get tracked instead of rotting into \"later means never\". Use when the user says \"ponytail debt\", \"/ponytail-debt\", \"what did ponytail defer\", \"list the shortcuts\", \"ponytail ledger\", or \"what did we mark to do later\". One-shot report, changes nothing.",
-      "triggers": [
-        "the user says \"ponytail debt",
-        "/ponytail-debt",
-        "what did ponytail defer",
-        "list the shortcuts",
-        "ponytail ledger",
-        "what did we mark to do later\". One-shot report",
-        "changes nothing"
-      ],
-      "workflows": [],
-      "tier": "deferred"
-    },
-    "ponytail-gain": {
-      "name": "ponytail-gain",
-      "path": "ponytail-gain/SKILL.md",
-      "fullDescription": "Show ponytail's measured impact as a compact scoreboard: less code, less cost, more speed, from the benchmark medians. One-shot display, not a persistent mode, and not a per-repo number. Trigger: /ponytail-gain, \"ponytail gain\", \"what does ponytail save\", \"show ponytail impact\", \"ponytail scoreboard\".",
-      "triggers": [
-        "Show ponytail's measured impact as a compact scoreboard: less code",
-        "less cost",
-        "more speed",
-        "from the benchmark medians. One-shot display",
-        "not a persistent mode",
-        "and not a per-repo number. Trigger: /ponytail-gain",
-        "ponytail gain",
-        "what does ponytail save",
-        "show ponytail impact",
-        "ponytail scoreboard"
-      ],
-      "workflows": [],
-      "tier": "deferred"
-    },
-    "ponytail-help": {
-      "name": "ponytail-help",
-      "path": "ponytail-help/SKILL.md",
-      "fullDescription": "Quick-reference card for all ponytail modes, skills, and commands. One-shot display, not a persistent mode. Trigger: /ponytail-help, \"ponytail help\", \"what ponytail commands\", \"how do I use ponytail\".",
-      "triggers": [
-        "Quick-reference card for all ponytail modes",
-        "skills",
-        "and commands. One-shot display",
-        "not a persistent mode. Trigger: /ponytail-help",
-        "ponytail help",
-        "what ponytail commands",
-        "how do I use ponytail"
-      ],
-      "workflows": [],
-      "tier": "deferred"
-    },
-    "ponytail-review": {
-      "name": "ponytail-review",
-      "path": "ponytail-review/SKILL.md",
-      "fullDescription": "Code review focused exclusively on over-engineering. Finds what to delete: reinvented standard library, unneeded dependencies, speculative abstractions, dead flexibility. One line per finding: location, what to cut, what replaces it. Use when the user says \"review for over-engineering\", \"what can we delete\", \"is this over-engineered\", \"simplify review\", or invokes /ponytail-review. Complements correctness-focused review, this one only hunts complexity.",
-      "triggers": [
-        "the user says \"review for over-engineering",
-        "what can we delete",
-        "is this over-engineered",
-        "simplify review",
-        "invokes /ponytail-review. Complements correctness-focused review",
-        "this one only hunts complexity"
-      ],
-      "workflows": [],
       "tier": "deferred"
     },
     "product-knowledge-catalog": {
@@ -859,6 +736,21 @@
         "TopicLookup",
         "TopicReference",
         "CleanupPrompts"
+      ],
+      "tier": "deferred"
+    },
+    "self-improving": {
+      "name": "self-improving",
+      "path": "self-improving/SKILL.md",
+      "fullDescription": "Patches skills followed in the current run when the user corrects the same gap more than once, or when many tool calls precede a shorter path that then works. Use after repeated corrections or a wasteful tool sequence, once that shorter path has been checked. Writes the golden path into those skills through skill-set optimize. Skips one-off corrections and runs where the efficient path is already in the skill.",
+      "triggers": [
+        "Patches skills followed in the current run when the user corrects the same gap more than once",
+        "when many tool calls precede a shorter path that then works. Use after repeated corrections",
+        "a wasteful tool sequence"
+      ],
+      "workflows": [
+        "triage",
+        "skill-escalation"
       ],
       "tier": "deferred"
     },

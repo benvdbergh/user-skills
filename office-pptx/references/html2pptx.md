@@ -1,8 +1,8 @@
 # HTML → PPTX (via `html2pptx.js`)
 
-Vendored reference for converting HTML slide files into PPTX slides using PptxGenJS + Playwright.
+Deprecated for new PowerPoint work. Do not run `scripts/html2pptx.js`. Placeholder HTML belongs in `content-formatting.md` and is applied with `populate_placeholder`. See `legacy-python-pptx.md`.
 
-This file is copied from the upstream `claude-office-skills` repo to keep `office-pptx/SKILL.md` short.
+Vendored reference for the old PptxGenJS path. Kept so older notes that name this file still resolve.
 
 ---
 

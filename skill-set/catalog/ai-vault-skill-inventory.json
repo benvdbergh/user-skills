@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-09-15T12:00:00Z",
+  "updated": "2026-11-10T14:05:00Z",
   "description": "Canonical project-level skill inventory for Ai-Vault. Source: Ai-Vault .claude/skills/skill-index.json. Used by Stories 01-04, 01-05, 01-06 and skill-set workflows for mapping, relationships, and artifact generation.",
   "environment_id": "ai-vault",
   "source_index_path": "C:\\Users\\vandenbb\\repos\\Ai-Agents\\obsidian\\Ai-Vault\\.claude\\skills\\skill-index.json",
@@ -98,8 +98,8 @@
       "indication": "ai-vault-cai-specific"
     },
     {
-      "name": "product-feature",
-      "path": "skills/product-feature",
+      "name": "art-feature",
+      "path": "skills/art-feature",
       "purpose_summary": "Governs product features from roadmap intent through draft PRD, PI readiness, feature-model alignment, and release handoff using CAI _feature-prd v4.0.",
       "primary_triggers": [
         "draft feature PRD",
@@ -113,6 +113,51 @@
         "DraftFeature",
         "ScopeAndSplit",
         "PIReadinessReview"
+      ],
+      "tier": "deferred",
+      "standard_version": "agent-skills-v1",
+      "indication": "ai-vault-cai-specific"
+    },
+    {
+      "name": "pi-objectives",
+      "path": "skills/pi-objectives",
+      "purpose_summary": "Drafts, reviews, and improves SMART PI Objectives in English for an Agile Release Train team. Outcome over output, at most three per team per PI, committed vs uncommitted. Does not write Jira or own vault placement.",
+      "primary_triggers": [
+        "write PI objectives",
+        "review PI objectives",
+        "PI goals",
+        "PI Ziel",
+        "SAFe team objectives",
+        "PI Planning goals"
+      ],
+      "workflows": [
+        "DraftObjectives",
+        "Guideline",
+        "SkillEscalation"
+      ],
+      "tier": "deferred",
+      "standard_version": "agent-skills-v1",
+      "indication": "ai-vault-cai-specific"
+    },
+    {
+      "name": "ap-register",
+      "path": "skills/ap-register",
+      "purpose_summary": "Maintains the Automation Planner product register: software components, branded prices, and commissioning efforts in the open AP Register workbook.",
+      "primary_triggers": [
+        "Automation Planner",
+        "AP Register",
+        "PACS in Automation Planner",
+        "stackFleet in Automation Planner",
+        "software_components",
+        "application_effort_parameters",
+        "compare commissioning efforts",
+        "add or retire a software component"
+      ],
+      "workflows": [
+        "ShowProduct",
+        "CompareOfferings",
+        "EditRegister",
+        "GapCheck"
       ],
       "tier": "deferred",
       "standard_version": "agent-skills-v1",
@@ -341,6 +386,40 @@
       "tier": "deferred",
       "standard_version": "agent-skills-v1",
       "indication": "generic-capability-globalizable"
+    },
+    {
+      "name": "customer-it-respond",
+      "path": "skills/customer-it-respond",
+      "purpose_summary": "Files one customer IT questionnaire and writes a section-level assessment from vault notes. Does not promote gaps.",
+      "primary_triggers": [
+        "customer IT questionnaire",
+        "RFP IT requirements",
+        "fill a security questionnaire",
+        "file this customer workbook"
+      ],
+      "workflows": [
+        "respond"
+      ],
+      "tier": "deferred",
+      "standard_version": "agent-skills-v1",
+      "indication": "ai-vault-cai-specific"
+    },
+    {
+      "name": "customer-it-promote",
+      "path": "skills/customer-it-promote",
+      "purpose_summary": "Promotes only named, accepted customer IT demand ids into a doc clarification, a PRD or solution-capability handoff, or a decline.",
+      "primary_triggers": [
+        "promote these ITDs",
+        "accept this customer demand",
+        "turn this gap into a PRD",
+        "clarify the spec for this accepted gap"
+      ],
+      "workflows": [
+        "promote"
+      ],
+      "tier": "deferred",
+      "standard_version": "agent-skills-v1",
+      "indication": "ai-vault-cai-specific"
     }
   ]
 }

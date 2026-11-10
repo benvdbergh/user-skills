@@ -1,11 +1,11 @@
 {
   "title": "Skill Relationship Map",
   "version": 2,
-  "updated": "2026-09-23T15:22:18.461288Z",
+  "updated": "2026-11-10T14:06:26.997283Z",
   "description": "Machine-readable map of relationships and dependencies between user-level and Ai-Vault project-level skills. Includes relationship types required by Story-01-05 and maps each to candidate Agent Graph edge types, with notes when the mapping is approximate (because the Agent Graph spec does not yet define skill→skill edge types beyond tool/workflow/agent usage). Curators should treat each skill's references/skill-escalation.md as primary boundary evidence when present.",
   "sources": {
-    "user_level_skill_index": "C:\\Users\\benvd\\.claude\\skills\\skill-index.json",
-    "project_level_inventory": "C:\\Users\\benvd\\.claude\\skills\\skill-set\\catalog\\ai-vault-skill-inventory.json",
+    "user_level_skill_index": "C:\\Users\\vandenbb\\.claude\\skills\\skill-index.json",
+    "project_level_inventory": "C:\\Users\\vandenbb\\.claude\\skills\\skill-set\\catalog\\ai-vault-skill-inventory.json",
     "agent_graph_spec": "c:\\Users\\vandenbb\\.claude\\self\\spec\\northstart-agent_graph_architecture.md"
   },
   "edge_vocabulary_reference": {
@@ -99,13 +99,6 @@
       "pdf-to-markdown",
       "pdm-linear",
       "physio-fitness-coach",
-      "pi-objectives",
-      "ponytail",
-      "ponytail-audit",
-      "ponytail-debt",
-      "ponytail-gain",
-      "ponytail-help",
-      "ponytail-review",
       "product-knowledge-catalog",
       "product-roadmap",
       "project-planning",
@@ -115,6 +108,7 @@
       "repo-security-compliance",
       "repo-triage-pr-ops",
       "research-analysis",
+      "self-improving",
       "skill-set",
       "slides",
       "software-architecture",
@@ -131,7 +125,11 @@
       "workflow-engine-mcp-design"
     ],
     "project_level_ai_vault": [
+      "ap-register",
+      "art-feature",
       "cai",
+      "customer-it-promote",
+      "customer-it-respond",
       "documentation",
       "feature-model-navigation",
       "integrated-systems-legal",
@@ -140,7 +138,7 @@
       "machinery-product-legal",
       "market-segmentation-research",
       "obsidian-confluence-sync",
-      "product-feature",
+      "pi-objectives",
       "search-company-knowledge",
       "software-product-legal",
       "vault-research-integration"
@@ -995,7 +993,7 @@
       "candidate_agent_graph_edge_type": "depends_on",
       "mapping_is_approximate": true,
       "evidence": {
-        "source_file": "C:\\Users\\vandenbb\\.claude\\skills\\pi-objectives\\references\\skill-escalation.md",
+        "source_file": "c:\\Users\\vandenbb\\repos\\Ai-Agents\\obsidian\\Ai-Vault\\.claude\\skills\\pi-objectives\\references\\skill-escalation.md",
         "quote": "Persist a finalized set as a vault note | cai (create-entity-note; this skill does not name the folder)"
       },
       "confidence_score": 0.9,
@@ -1017,17 +1015,17 @@
     },
     {
       "id": "rel-0062",
-      "from_skill": "product-feature",
+      "from_skill": "art-feature",
       "to_skill": "pi-objectives",
       "relationship_type": "may_call_or_wrap",
       "candidate_agent_graph_edge_type": "depends_on",
       "mapping_is_approximate": true,
       "evidence": {
-        "source_file": "c:\\Users\\vandenbb\\repos\\Ai-Agents\\obsidian\\Ai-Vault\\.claude\\skills\\product-feature\\references\\skill-escalation.md",
+        "source_file": "c:\\Users\\vandenbb\\repos\\Ai-Agents\\obsidian\\Ai-Vault\\.claude\\skills\\art-feature\\references\\skill-escalation.md",
         "quote": "Team PI Objective sentences — SMART outcome language → pi-objectives."
       },
       "confidence_score": 0.85,
-      "notes": "PRDs stay in product-feature; team PI Objective sentences are drafted in pi-objectives."
+      "notes": "PRDs stay in art-feature; team PI Objective sentences are drafted in pi-objectives."
     },
     {
       "id": "rel-0063",
@@ -1086,76 +1084,6 @@
       "notes": "pdm-linear explicitly hands framed work to project-planning (PO) via pdm-hand-to-po workflow; PM never creates issues/cycles, PO owns issue backlog and cycle packing."
     },
     {
-      "id": "rel-0067",
-      "from_skill": "ponytail",
-      "to_skill": "minimalist-coding",
-      "relationship_type": "overlaps_or_duplicates_capability",
-      "candidate_agent_graph_edge_type": "depends_on",
-      "mapping_is_approximate": true,
-      "evidence": {
-        "source_file": "C:\\Users\\benvd\\.claude\\skills\\skill-set\\vendor\\ponytail\\skill-escalation.md",
-        "quote": "Overlaps minimalist-coding on minimalism—ponytail is behavioral mode; minimalist-coding is workflow/standards."
-      },
-      "confidence_score": 0.85,
-      "notes": "Both push minimal solutions; route structured YAGNI/DDD workflow to minimalist-coding, lazy mode to ponytail."
-    },
-    {
-      "id": "rel-0068",
-      "from_skill": "ponytail-review",
-      "to_skill": "code-review-skill",
-      "relationship_type": "may_call_or_wrap",
-      "candidate_agent_graph_edge_type": "depends_on",
-      "mapping_is_approximate": true,
-      "evidence": {
-        "source_file": "C:\\Users\\benvd\\.claude\\skills\\skill-set\\vendor\\ponytail-review\\skill-escalation.md",
-        "quote": "Complements code-review-skill: complexity vs correctness lenses."
-      },
-      "confidence_score": 0.9,
-      "notes": "ponytail-review hunts over-engineering only; code-review-skill owns correctness, security, and performance review."
-    },
-    {
-      "id": "rel-0069",
-      "from_skill": "ponytail-audit",
-      "to_skill": "ponytail-review",
-      "relationship_type": "specialized_version_of",
-      "candidate_agent_graph_edge_type": "depends_on",
-      "mapping_is_approximate": true,
-      "evidence": {
-        "source_file": "C:\\Users\\benvd\\.claude\\skills\\skill-set\\vendor\\ponytail-audit\\skill-escalation.md",
-        "quote": "Diff-scoped complexity review → ponytail-review."
-      },
-      "confidence_score": 0.85,
-      "notes": "Same review tags; ponytail-audit is repo-wide, ponytail-review is diff-scoped."
-    },
-    {
-      "id": "rel-0070",
-      "from_skill": "ponytail-debt",
-      "to_skill": "ponytail",
-      "relationship_type": "may_call_or_wrap",
-      "candidate_agent_graph_edge_type": "depends_on",
-      "mapping_is_approximate": true,
-      "evidence": {
-        "source_file": "C:\\Users\\benvd\\.claude\\skills\\skill-set\\vendor\\ponytail-debt\\skill-escalation.md",
-        "quote": "Creating ponytail markers during coding → ponytail."
-      },
-      "confidence_score": 0.9,
-      "notes": "ponytail-debt scans ponytail: comments left by ponytail mode."
-    },
-    {
-      "id": "rel-0071",
-      "from_skill": "ponytail-gain",
-      "to_skill": "ponytail-debt",
-      "relationship_type": "may_call_or_wrap",
-      "candidate_agent_graph_edge_type": "depends_on",
-      "mapping_is_approximate": true,
-      "evidence": {
-        "source_file": "C:\\Users\\benvd\\.claude\\skills\\skill-set\\vendor\\ponytail-gain\\skill-escalation.md",
-        "quote": "User wants this repo's deferred items → ponytail-debt."
-      },
-      "confidence_score": 0.85,
-      "notes": "ponytail-gain shows benchmark medians; points to ponytail-debt for per-repo deferred shortcuts."
-    },
-    {
       "id": "rel-0072",
       "from_skill": "coolify-ops",
       "to_skill": "minimalist-coding",
@@ -1196,6 +1124,104 @@
       },
       "confidence_score": 0.75,
       "notes": "Hosting and service-layout decisions escalate to architecture."
+    },
+    {
+      "id": "rel-0075",
+      "from_skill": "ap-register",
+      "to_skill": "office-xlsx",
+      "relationship_type": "may_call_or_wrap",
+      "candidate_agent_graph_edge_type": "depends_on",
+      "mapping_is_approximate": true,
+      "evidence": {
+        "source_file": "c:\\Users\\vandenbb\\repos\\Ai-Agents\\obsidian\\Ai-Vault\\.claude\\skills\\ap-register\\SKILL.md",
+        "quote": "Excel calls follow **office-xlsx**. This skill adds the register rules."
+      },
+      "confidence_score": 0.95,
+      "notes": "ap-register owns Automation Planner column rules; office-xlsx owns Excel MCP calls and COM routing."
+    },
+    {
+      "id": "rel-0076",
+      "from_skill": "ap-register",
+      "to_skill": "cai",
+      "relationship_type": "may_call_or_wrap",
+      "candidate_agent_graph_edge_type": "depends_on",
+      "mapping_is_approximate": true,
+      "evidence": {
+        "source_file": "c:\\Users\\vandenbb\\repos\\Ai-Agents\\obsidian\\Ai-Vault\\.claude\\skills\\ap-register\\references\\skill-escalation.md",
+        "quote": "Where a vault note lives, edit frontmatter | **cai**"
+      },
+      "confidence_score": 0.9,
+      "notes": "Packaging notes and AP working notes stay in the vault; cai owns placement and frontmatter."
+    },
+    {
+      "id": "rel-0077",
+      "from_skill": "ap-register",
+      "to_skill": "art-feature",
+      "relationship_type": "may_call_or_wrap",
+      "candidate_agent_graph_edge_type": "depends_on",
+      "mapping_is_approximate": true,
+      "evidence": {
+        "source_file": "c:\\Users\\vandenbb\\repos\\Ai-Agents\\obsidian\\Ai-Vault\\.claude\\skills\\ap-register\\references\\skill-escalation.md",
+        "quote": "Feature PRDs and PI readiness → **art-feature**."
+      },
+      "confidence_score": 0.9,
+      "notes": "SKU and effort rows stay in ap-register; PRDs do not carry price tables."
+    },
+    {
+      "id": "rel-0078",
+      "from_skill": "ap-register",
+      "to_skill": "search-company-knowledge",
+      "relationship_type": "may_call_or_wrap",
+      "candidate_agent_graph_edge_type": "depends_on",
+      "mapping_is_approximate": true,
+      "evidence": {
+        "source_file": "c:\\Users\\vandenbb\\repos\\Ai-Agents\\obsidian\\Ai-Vault\\.claude\\skills\\ap-register\\references\\skill-escalation.md",
+        "quote": "Confluence guide not covered by `register-model.md` | **search-company-knowledge**"
+      },
+      "confidence_score": 0.85,
+      "notes": "Known FP180 guides are fetched by page id; broader internal lookup goes to search-company-knowledge."
+    },
+    {
+      "id": "rel-0079",
+      "from_skill": "cai",
+      "to_skill": "ap-register",
+      "relationship_type": "may_call_or_wrap",
+      "candidate_agent_graph_edge_type": "depends_on",
+      "mapping_is_approximate": true,
+      "evidence": {
+        "source_file": "c:\\Users\\vandenbb\\repos\\Ai-Agents\\obsidian\\Ai-Vault\\.claude\\skills\\cai\\references\\skill-escalation.md",
+        "quote": "Automation Planner product register (components, prices, commissioning efforts) | `ap-register`"
+      },
+      "confidence_score": 0.9,
+      "notes": "cai routes register questions to ap-register and keeps vault note edits."
+    },
+    {
+      "id": "rel-0080",
+      "from_skill": "office-xlsx",
+      "to_skill": "ap-register",
+      "relationship_type": "may_call_or_wrap",
+      "candidate_agent_graph_edge_type": "depends_on",
+      "mapping_is_approximate": true,
+      "evidence": {
+        "source_file": "C:\\Users\\vandenbb\\.claude\\skills\\office-xlsx\\references\\skill-escalation.md",
+        "quote": "Automation Planner software components, prices, or commissioning efforts | `ap-register` (Ai-Vault)."
+      },
+      "confidence_score": 0.9,
+      "notes": "Generic spreadsheet work stays in office-xlsx; the Automation Planner register is ap-register."
+    },
+    {
+      "id": "rel-0081",
+      "from_skill": "self-improving",
+      "to_skill": "skill-set",
+      "relationship_type": "may_call_or_wrap",
+      "candidate_agent_graph_edge_type": "depends_on",
+      "mapping_is_approximate": true,
+      "evidence": {
+        "source_file": "C:\\Users\\vandenbb\\.claude\\skills\\self-improving\\references\\skill-escalation.md",
+        "quote": "Patches go through skill-set optimize. This skill does not author skill structure on its own."
+      },
+      "confidence_score": 0.95,
+      "notes": "self-improving only notices run friction and patches skills that run followed. The edit goes through skill-set optimize."
     }
   ],
   "high_risk_refactor_sequences": [
@@ -1263,7 +1289,8 @@
       "shared_capability": "Excel MCP (user-excel / user-excel-local) COM routing and filepath semantics",
       "why_high_risk": "office-xlsx defaults to Excel MCP with a mandatory COM golden path; changes to filepath/full_name rules, workbook_transport, discovery tools, or tool schemas break SharePoint and open-workbook workflows.",
       "downstream_skills": [
-        "office-xlsx"
+        "office-xlsx",
+        "ap-register"
       ],
       "suggested_safe_sequence": [
         "Stabilize filepath, full_name, and workbook_transport contracts (excel_list_open_workbooks, include_routing_metadata, _meta.workbook_backend).",
