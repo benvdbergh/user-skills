@@ -1,8 +1,8 @@
 {
-  "generated": "2026-11-10T14:06:26.803679Z",
-  "totalSkills": 52,
+  "generated": "2026-11-27T21:11:46.876217Z",
+  "totalSkills": 53,
   "alwaysLoadedCount": 0,
-  "deferredCount": 52,
+  "deferredCount": 53,
   "skills": {
     "banner-design": {
       "name": "banner-design",
@@ -53,6 +53,27 @@
         "approval-checklist",
         "skill-escalation",
         "*"
+      ],
+      "tier": "deferred"
+    },
+    "c-suite-slide-architect": {
+      "name": "c-suite-slide-architect",
+      "path": "c-suite-slide-architect/SKILL.md",
+      "fullDescription": "Designs consultant-grade, information-dense C-suite slides: action titles, slide blueprints, zone copy, and grid layouts for a 60-second executive scan. Covers OpenDesign grids, Bento grids, merged spanning cells, value chains, swimlanes, foundation stacks, flywheels, and cross-slide continuity. Reviews an existing slide or deck and applies the same rules. Offers a layout mockup when an image model is available, layout options, a continuity ledger for decks, and a build handoff. Does not write .pptx or HTML files; a build skill does that. Use when the user asks for an executive overview, board summary, ExCo update, dashboard slide, strategy slide, slide blueprint, or an executive slide review.",
+      "triggers": [
+        "the user asks for an executive overview",
+        "board summary",
+        "ExCo update",
+        "dashboard slide",
+        "strategy slide",
+        "slide blueprint",
+        "an executive slide review"
+      ],
+      "workflows": [
+        "review-rubric",
+        "mockups",
+        "continuity",
+        "skill-escalation"
       ],
       "tier": "deferred"
     },
